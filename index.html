@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Board Passer Tarpaulin – Formal (Purple)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700;900&family=Poppins:wght@300;400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <style>
+      :root {
+        --purple-900: #2a175c; /* deep */
+        --purple-700: #4b2a99; /* brand */
+        --purple-500: #6e42c1; /* accent */
+        --purple-200: #d7c8ff; /* light */
+        --gold-500: #d4af37; /* gold */
+        --ink: #1a1a1a;
+        --paper: #ffffff;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: Poppins, system-ui, -apple-system, Segoe UI, Roboto, Arial,
+          sans-serif;
+        color: var(--ink);
+        background: radial-gradient(
+            1200px 800px at 10% 0%,
+            #5a39b5 0,
+            transparent 60%
+          ),
+          radial-gradient(900px 600px at 90% 100%, #3a227e 0, transparent 60%),
+          linear-gradient(180deg, #110a26, #1a1038 30%, #120b28);
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+      }
+      header {
+        padding: 20px clamp(16px, 3vw, 40px);
+        color: #fff;
+        display: flex;
+        gap: 20px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: #fff;
+      }
+      .dot {
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--gold-500), #fff);
+        box-shadow: 0 0 18px rgba(212, 175, 55, 0.4);
+      }
+      .brand h1 {
+        margin: 0;
+        font-size: clamp(18px, 2.6vw, 28px);
+        font-weight: 700;
+        letter-spacing: 0.4px;
+      }
+
+      main {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 0 clamp(16px, 3vw, 40px) 32px;
+        width: 100%;
+        max-width: 1400px;
+        margin: 0 auto;
+      }
+      @media (min-width: 1024px) {
+        main {
+          grid-template-columns: 360px 1fr;
+          align-items: start;
+        }
+      }
+      .card {
+        background: #ffffff0d;
+        border: 1px solid #ffffff1a;
+        border-radius: 16px;
+        backdrop-filter: blur(6px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        color: #fff;
+      }
+      .panel {
+        padding: 20px;
+      }
+      .panel h2 {
+        margin-top: 0;
+        font-size: 18px;
+        font-weight: 700;
+      }
+      label {
+        display: block;
+        font-size: 13px;
+        opacity: 0.95;
+        margin: 0.6rem 0 0.25rem;
+      }
+      input[type="text"],
+      select {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid #ffffff2a;
+        background: #0f0a20;
+        color: #fff;
+        outline: none;
+      }
+      input[type="file"] {
+        width: 100%;
+        margin-top: 0.4rem;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 16px;
+      }
+      button {
+        cursor: pointer;
+        padding: 10px 14px;
+        border-radius: 10px;
+        border: 1px solid #ffffff2a;
+        background: linear-gradient(180deg, #6f48d8, #5b36c3);
+        color: #fff;
+        font-weight: 600;
+      }
+      button.secondary {
+        background: #0f0a20;
+        border: 1px solid #ffffff3d;
+      }
+
+      /* --- Canvas wrapper preserves aspect ratio --- */
+      .stage-wrap {
+        padding: 18px;
+      }
+      .stage {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 6 / 4; /* 4x6 ft landscape */
+        background: linear-gradient(
+          180deg,
+          #2a175c 0,
+          #432591 60%,
+          #2c175e 100%
+        );
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid #ffffff22;
+      }
+      /* Decor: subtle grain */
+      .stage::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/></filter><rect width="100" height="100" filter="url(%23n)" opacity="0.04"/></svg>');
+        mix-blend-mode: soft-light;
+        pointer-events: none;
+      }
+
+      /* Layout grid inside the tarpaulin */
+      .tarpaulin {
+        position: absolute;
+        inset: 3.5% 4.5%;
+        display: grid;
+        grid-template-columns: 1fr 1.4fr;
+        gap: 3.5%;
+        align-items: center;
+      }
+      .left {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+      }
+      .portrait {
+        width: 100%;
+        max-width: 380px;
+        aspect-ratio: 1/1;
+        border-radius: 18px;
+        overflow: hidden;
+        background: #d7c8ff1e;
+        border: 2px solid #ffffff33;
+        position: relative;
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.35);
+      }
+      .portrait img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .portrait .ph {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        background: repeating-linear-gradient(
+          45deg,
+          #5a3cc01a 0 10px,
+          #5a3cc004 10px 20px
+        );
+      }
+      .badge {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding: 8px 12px;
+        border-radius: 999px;
+        border: 1px solid #ffffff2a;
+        background: #0f0a20;
+        color: #fff;
+        font-weight: 600;
+      }
+      .badge .dot {
+        width: 10px;
+        height: 10px;
+      }
+
+      /* Right content (text) */
+      .right {
+        color: #fff;
+      }
+      .kicker {
+        font-family: Poppins;
+        font-weight: 700;
+        color: var(--gold-500);
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        font-size: clamp(12px, 1.2vw, 14px);
+        margin-bottom: 6px;
+      }
+      .name {
+        font-family: Merriweather, serif;
+        font-weight: 900;
+        line-height: 1.06;
+        font-size: clamp(26px, 3.8vw, 56px);
+        margin: 0 0 6px;
+      }
+      .degree {
+        font-weight: 700;
+        font-size: clamp(16px, 1.8vw, 24px);
+        letter-spacing: 0.02em;
+        margin: 2px 0 8px;
+      }
+      .line {
+        height: 2px;
+        width: 120px;
+        background: linear-gradient(90deg, var(--gold-500), transparent);
+        margin: 12px 0 14px;
+      }
+      .details {
+        font-size: clamp(14px, 1.4vw, 18px);
+        opacity: 0.95;
+      }
+      .school {
+        margin-top: 10px;
+        font-weight: 700;
+      }
+
+      /* Laurel + corners */
+      .laurel {
+        position: absolute;
+        inset: auto auto -6% -2%;
+        width: 34%;
+        opacity: 0.16;
+        filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.35));
+      }
+      .corners:before,
+      .corners:after {
+        content: "";
+        position: absolute;
+        width: 28px;
+        height: 28px;
+        border: 2px solid #ffffff2a;
+      }
+      .corners:before {
+        top: 18px;
+        left: 18px;
+        border-right: none;
+        border-bottom: none;
+        border-radius: 10px 0 0 0;
+      }
+      .corners:after {
+        bottom: 18px;
+        right: 18px;
+        border-left: none;
+        border-top: none;
+        border-radius: 0 0 10px 0;
+      }
+
+      /* Ribbons (subtle) */
+      .ribbon {
+        position: absolute;
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        filter: blur(22px);
+        opacity: 0.22;
+        pointer-events: none;
+      }
+      .r1 {
+        top: -6%;
+        left: -2%;
+        background: conic-gradient(
+          from 120deg at 50% 50%,
+          #b899ff,
+          transparent 55%
+        );
+      }
+      .r2 {
+        bottom: -8%;
+        right: -4%;
+        background: conic-gradient(
+          from -40deg at 50% 50%,
+          #916bff,
+          transparent 60%
+        );
+      }
+
+      /* Footer */
+      footer {
+        color: #cfc3ff;
+        opacity: 0.9;
+        text-align: center;
+        padding: 14px;
+        font-size: 12px;
+      }
+
+      /* Utilities */
+      .muted {
+        opacity: 0.8;
+      }
+      .small {
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="dot"></span>
+        <h1>Board Passer Tarpaulin – Formal (Editable)</h1>
+      </div>
+    </header>
+
+    <main>
+      <!-- Control Panel -->
+      <section class="card panel" id="controls">
+        <h2>Details</h2>
+        <label for="name">Full name</label>
+        <input id="name" type="text" value="David John P. Alindayu" />
+
+        <div class="row">
+          <div>
+            <label for="degree">Degree</label>
+            <input id="degree" type="text" value="BS Chemistry" />
+          </div>
+          <div>
+            <label for="exam">Exam Title</label>
+            <input id="exam" type="text" value="Chemists Licensure Passer" />
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label for="date">Exam Date (Month Year)</label>
+            <input id="date" type="text" value="October 2025" />
+          </div>
+          <div>
+            <label for="school">School / Organization</label>
+            <input
+              id="school"
+              type="text"
+              value="Pamantasan ng Lungsod ng Maynila (PLM)"
+            />
+          </div>
+        </div>
+
+        <label for="orientation">Orientation</label>
+        <select id="orientation">
+          <option value="landscape" selected>
+            Landscape – 4×6 ft (recommended)
+          </option>
+          <option value="portrait">Portrait – 2×3 ft</option>
+        </select>
+
+        <label>Photo</label>
+        <input id="photo" type="file" accept="image/*" />
+        <div class="actions">
+          <button id="download">Download PNG</button>
+          <button class="secondary" id="print">Print…</button>
+          <button class="secondary" id="resetPhoto">Remove Photo</button>
+        </div>
+        <p class="small muted">
+          Tip: After export, your print shop can scale the artwork to exact
+          tarpaulin size (e.g., 4×6 ft). For large-format printing, 150–200 DPI
+          is typical.
+        </p>
+      </section>
+
+      <!-- Stage -->
+      <section class="card stage-wrap">
+        <div class="stage" id="stage">
+          <div class="ribbon r1"></div>
+          <div class="ribbon r2"></div>
+          <svg class="laurel" viewBox="0 0 300 300" aria-hidden="true">
+            <g fill="none" stroke="#e9d8ff" stroke-width="4">
+              <path d="M40 240 C60 180, 100 150, 150 140" />
+              <path d="M60 250 C80 200, 110 170, 160 160" />
+              <path d="M80 260 C95 215, 130 190, 170 185" />
+            </g>
+          </svg>
+          <div class="tarpaulin corners" id="tarpaulin">
+            <div class="left">
+              <div class="portrait" id="portrait">
+                <div class="ph">Upload Photo</div>
+                <img id="portraitImg" alt="Portrait" hidden />
+              </div>
+              <div class="badge">
+                <span class="dot"></span><span id="badgeText">PLM</span>
+              </div>
+            </div>
+            <div class="right">
+              <div class="kicker">Congratulations</div>
+              <h2 class="name" id="tName">David John P. Alindayu</h2>
+              <div class="degree" id="tDegree">BS Chemistry</div>
+              <div class="line"></div>
+              <div class="details" id="tExam">Chemists Licensure Passer</div>
+              <div class="details" id="tDate">October 2025</div>
+              <div class="details school" id="tSchool">
+                Pamantasan ng Lungsod ng Maynila (PLM)
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      © <span id="yr"></span> Congratulatory Layout • Formal Purple Theme
+    </footer>
+
+    <script>
+      const $ = (s) => document.querySelector(s);
+      const nameIn = $("#name"),
+        degreeIn = $("#degree"),
+        examIn = $("#exam"),
+        dateIn = $("#date"),
+        schoolIn = $("#school");
+      const tName = $("#tName"),
+        tDegree = $("#tDegree"),
+        tExam = $("#tExam"),
+        tDate = $("#tDate"),
+        tSchool = $("#tSchool");
+      const badgeText = $("#badgeText");
+      const stage = $("#stage");
+      const orientation = $("#orientation");
+      const photo = $("#photo");
+      const img = $("#portraitImg");
+      const ph = document.querySelector(".portrait .ph");
+      const resetBtn = $("#resetPhoto");
+      const year = new Date().getFullYear();
+      $("#yr").textContent = year;
+
+      // Bind inputs to preview text
+      const bind = (input, target, alsoBadge) => {
+        const upd = () => {
+          target.textContent = input.value;
+          if (alsoBadge)
+            badgeText.textContent =
+              input.value.match(/\((.*?)\)/)?.[1] || input.value;
+        };
+        input.addEventListener("input", upd);
+        upd();
+      };
+      bind(nameIn, tName);
+      bind(degreeIn, tDegree);
+      bind(examIn, tExam);
+      bind(dateIn, tDate);
+      bind(schoolIn, tSchool, true);
+
+      // Orientation switch
+      orientation.addEventListener("change", (e) => {
+        const val = e.target.value;
+        stage.style.aspectRatio = val === "portrait" ? "2 / 3" : "6 / 4";
+        // Swap internal grid when portrait
+        const tarp = document.getElementById("tarpaulin");
+        if (val === "portrait") {
+          tarp.style.gridTemplateColumns = "1fr";
+          tarp.style.gridTemplateRows = "auto auto";
+          tarp.style.gap = "24px";
+        } else {
+          tarp.style.gridTemplateColumns = "1fr 1.4fr";
+          tarp.style.gridTemplateRows = "auto";
+          tarp.style.gap = "3.5%";
+        }
+      });
+
+      // Photo upload
+      photo.addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          img.src = ev.target.result;
+          img.hidden = false;
+          ph.style.display = "none";
+        };
+        reader.readAsDataURL(file);
+      });
+      resetBtn.addEventListener("click", () => {
+        img.src = "";
+        img.hidden = true;
+        ph.style.display = "grid";
+        photo.value = "";
+      });
+
+      // Download
+      document
+        .getElementById("download")
+        .addEventListener("click", async () => {
+          const node = document.getElementById("stage");
+          const scale = 3; // upscale for better quality
+          const canvas = await html2canvas(node, {
+            scale,
+            backgroundColor: null,
+            useCORS: true,
+          });
+          const link = document.createElement("a");
+          link.download = `board-passer-${Date.now()}.png`;
+          link.href = canvas.toDataURL("image/png");
+          link.click();
+        });
+
+      // Print
+      document.getElementById("print").addEventListener("click", () => {
+        window.print();
+      });
+    </script>
+  </body>
+</html>
